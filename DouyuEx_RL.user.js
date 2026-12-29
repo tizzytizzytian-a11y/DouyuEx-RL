@@ -981,7 +981,8 @@ function initStyles() {
 .enter__panel,
 .mute__panel,
 .gift__panel,
-.reply__panel {
+.reply__panel,
+.report__panel {
     display: none;
     width: 100% !important;
     max-width: 100% !important;
@@ -4006,13 +4007,13 @@ S4.5-b · 单属性工具类（自描述：类名 = 属性 + 值）
 }
 
 /* 直播工具抽屉：字段统一成「标签 + 输入」一行，按钮变胶囊，选择框占满 */
-.vote__panel, .enter__panel, .reply__panel, .mute__panel, .gift__panel {
+.vote__panel, .enter__panel, .reply__panel, .mute__panel, .gift__panel, .report__panel {
     /* 不写 display：默认态由上面的 display:none 管，展开时由 JS 设 flex */
     flex-direction: column;
     gap: var(--dx-space-3);
 }
 .vote__panel label, .enter__panel label, .reply__panel label,
-.mute__panel label, .gift__panel label {
+.mute__panel label, .gift__panel label, .report__panel label {
     display: flex;
     align-items: center;
     gap: var(--dx-space-3);
@@ -4022,7 +4023,7 @@ S4.5-b · 单属性工具类（自描述：类名 = 属性 + 值）
     color: var(--dx-text-body);
 }
 .vote__panel label > input, .enter__panel label > input, .reply__panel label > input,
-.mute__panel label > input, .gift__panel label > input {
+.mute__panel label > input, .gift__panel label > input, .report__panel label > input {
     flex: 1 1 auto;
     min-width: 0;
     height: var(--dx-size-32);
@@ -4032,7 +4033,7 @@ S4.5-b · 单属性工具类（自描述：类名 = 属性 + 值）
     background: var(--dx-surface-row);
     color: var(--dx-text-body);
     font-size: var(--dx-font-12);
-}.vote__panel select, .enter__panel select, .reply__panel select, .mute__panel select, .gift__panel select {
+}.vote__panel select, .enter__panel select, .reply__panel select, .mute__panel select, .gift__panel select, .report__panel select {
     width: 100% !important;
     height: var(--dx-size-32) !important;
     padding: 0 var(--dx-space-4) !important;
@@ -4045,7 +4046,7 @@ S4.5-b · 单属性工具类（自描述：类名 = 属性 + 值）
 /* 添加/删除：小胶囊，等宽，横排 */
 .vote__panel input[type="button"], .enter__panel input[type="button"],
 .reply__panel input[type="button"], .mute__panel input[type="button"],
-.gift__panel input[type="button"] {
+.gift__panel input[type="button"], .report__panel input[type="button"] {
     width: auto !important;
     min-width: var(--dx-size-56);
     margin-left: 0 !important;
@@ -4062,7 +4063,7 @@ S4.5-b · 单属性工具类（自描述：类名 = 属性 + 值）
 /* 抽屉按钮/输入：压过 legacy 的蓝色填充（必须 !important） */
 .vote__panel input[type="button"], .enter__panel input[type="button"],
 .reply__panel input[type="button"], .mute__panel input[type="button"],
-.gift__panel input[type="button"] {
+.gift__panel input[type="button"], .report__panel input[type="button"] {
     width: auto !important;
     min-width: var(--dx-size-56) !important;
     margin-left: 0 !important;
@@ -4078,7 +4079,7 @@ S4.5-b · 单属性工具类（自描述：类名 = 属性 + 值）
 }
 .vote__panel input[type="text"], .enter__panel input[type="text"],
 .reply__panel input[type="text"], .mute__panel input[type="text"],
-.gift__panel input[type="text"] {
+.gift__panel input[type="text"], .report__panel input[type="text"] {
     height: var(--dx-size-32) !important;
     padding: 0 var(--dx-space-4) !important;
     border: var(--dx-border-row) !important;
@@ -4212,7 +4213,7 @@ input[type="checkbox"].sign-checkbox:checked,
 .ui-row.is-on { background: rgba(0, 102, 255, 0.05); box-shadow: inset 2px 0 0 var(--dx-accent); }
 
 /* 抽屉删除：危险色文字，与添加区分 */
-.vote__panel input#vote__del, .enter__panel input[id$="__del"], .reply__panel input[id$="__del"], .mute__panel input[id$="__del"], .gift__panel input[id$="__del"] {
+.vote__panel input#vote__del, .enter__panel input[id$="__del"], .reply__panel input[id$="__del"], .mute__panel input[id$="__del"], .gift__panel input[id$="__del"], .report__panel input[id$="__del"] {
     color: var(--dx-state-danger) !important;
     border-color: rgba(185, 28, 28, 0.35) !important;
 }
@@ -4250,7 +4251,7 @@ input[type="checkbox"].sign-checkbox:checked,
 /* --- 清理批次 E · 终检收尾 -------------------------------------------- */
 /* 1) 抽屉输入框：白边白底在白色抽屉上等于隐形，改成可见描边 */
 .vote__panel label > input, .enter__panel label > input, .reply__panel label > input,
-.mute__panel label > input, .gift__panel label > input {
+.mute__panel label > input, .gift__panel label > input, .report__panel label > input {
     border: 1px solid rgba(15, 23, 42, 0.14) !important;
     background: #ffffff !important;
 }
@@ -4260,7 +4261,7 @@ input[type="checkbox"].sign-checkbox:checked,
 }
 .vote__panel input[type="button"], .enter__panel input[type="button"],
 .reply__panel input[type="button"], .mute__panel input[type="button"],
-.gift__panel input[type="button"] {
+.gift__panel input[type="button"], .report__panel input[type="button"] {
     flex: 1 1 0 !important;
     min-width: 0 !important;
 }
@@ -4311,7 +4312,8 @@ input[type="checkbox"].sign-checkbox:checked,
 .enter__panel input[type="button"],
 .reply__panel input[type="button"],
 .mute__panel input[type="button"],
-.gift__panel input[type="button"] {
+.gift__panel input[type="button"],
+.report__panel input[type="button"] {
     height: 28px !important;
     min-width: 0 !important;
     padding: 0 var(--dx-space-5) !important;
@@ -4338,7 +4340,8 @@ input[type="checkbox"].sign-checkbox:checked,
 .enter__panel input[id$="__del"],
 .reply__panel input[id$="__del"],
 .mute__panel input[id$="__del"],
-.gift__panel input[id$="__del"] {
+.gift__panel input[id$="__del"],
+.report__panel input[id$="__del"] {
     color: var(--dx-state-danger) !important;
     border-color: rgba(185, 28, 28, 0.28) !important;
 }
@@ -4680,7 +4683,55 @@ button.ui-btn--quiet {
 }.reply__panel {    width: 100%;    display: none;    margin-top: 4px;}#reply__title {    cursor: pointer;    user-select: none;
 }#reply__select {    /* width: 190px; */    width: 100px;}#reply__time {    width: 35px;}.reply__option {    margin-top: 5px;}#reply__word {    width: 70px;}#reply__reply {    width: 147px;}#reply__export {    cursor: pointer;
     margin-left: 10px;}#reply__import {    cursor: pointer;
-    margin-left: 5px;}.livetool__Treasure {
+    margin-left: 5px;}.report__panel {
+    width: 100%;
+    display: none;
+    margin-top: 4px;
+}
+#report__title {
+    cursor: pointer;
+    user-select: none;
+}
+#report__select {
+    width: 110px;
+}
+.report__option {
+    margin-top: 5px;
+}
+#report__word {
+    width: 70px;
+}
+.report__types {
+    display: inline-block;
+    max-width: 180px;
+    vertical-align: top;
+}
+
+/* 每个举报理由一个标签：点一下即删除，避免多选下拉里看不出到底选了哪几项 */
+.report__type-chip {
+    display: inline-block;
+    margin: 1px 3px 1px 0;
+    padding: 1px 5px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+#report__type {
+    width: 110px;
+}
+#report__priority {
+    width: 46px;
+}
+#report__interval {
+    width: 46px;
+}
+#report__reason {
+    width: 110px;
+}
+.livetool__Treasure {
     width: 100%;
     position: relative;
     z-index: 999;
@@ -9551,7 +9602,7 @@ function ExpandTool_tryInit(name, fn) {
 }
 
 function initPkg_ExpandTool_Module() {
-    const modules = [ [ "自动宝箱", initPkg_ExpandTool_Treasure ], [ "礼物红包", initPkg_ExpandTool_RedPacket_Room ], [ "自动钓鱼", initPkg_ExpandTool_AutoFish ], [ "清理背包", initPkg_ExpandTool_ClearBag ], [ "打榜送礼", initPkg_ExpandTool_SendGift ], [ "Tab 切换", initPkg_ExpandTool_TabSwitch ], [ "P2P", initPkg_ExpandTool_P2P ], [ "网页全屏", initPkg_ExpandTool_FullScreen ], [ "弹幕颜色", initPkg_ExpandTool_AutoBarrageColor ], [ "弹幕屏蔽", initPkg_ExpandTool_Shield ], [ "在线弹幕助手", initPkg_ExpandTool_MonitorLink ] ];
+    const modules = [ [ "掉帧降画质屏蔽", initPkg_ExpandTool_AntiDowngrade ], [ "自动宝箱", initPkg_ExpandTool_Treasure ], [ "礼物红包", initPkg_ExpandTool_RedPacket_Room ], [ "自动钓鱼", initPkg_ExpandTool_AutoFish ], [ "清理背包", initPkg_ExpandTool_ClearBag ], [ "打榜送礼", initPkg_ExpandTool_SendGift ], [ "Tab 切换", initPkg_ExpandTool_TabSwitch ], [ "P2P", initPkg_ExpandTool_P2P ], [ "网页全屏", initPkg_ExpandTool_FullScreen ], [ "弹幕颜色", initPkg_ExpandTool_AutoBarrageColor ], [ "弹幕屏蔽", initPkg_ExpandTool_Shield ], [ "在线弹幕助手", initPkg_ExpandTool_MonitorLink ] ];
     for (let i = 0; i < modules.length; i++) ExpandTool_tryInit(modules[i][0], modules[i][1]);
 }
 
@@ -9655,6 +9706,11 @@ function ExpandTool_insertModal() {
         title: "自动最高画质",
         desc: "源头锁定原画秒开，杜绝二次切流卡顿",
         tip: "自动锁定最高原画画质，开播无缝秒开"
+    }, {
+        control: '<input id="extool__antiDowngrade" class="sign-checkbox" type="checkbox">',
+        title: "屏蔽掉帧提示并锁最高画质",
+        desc: "屏蔽「检测到视频解码掉帧」，后台被降画质后自动切回最高档",
+        tip: "拦截解码掉帧提示条与「关闭高帧率」动作，阻止直播间在后台自动降清晰度，并自动切回最高画质"
     }, {
         control: '<input id="extool__fullscreen" class="sign-checkbox" type="checkbox">',
         title: "自动网页全屏",
@@ -10341,6 +10397,471 @@ function initPkg_ExpandTool_HighestVideoQuality_Set() {
 function initHighestVideoQuality() {}
 
 function highestVideoQuality() {}
+
+/* =====================================================================
+   屏蔽后台解码掉帧提示 + 自动回升最高画质
+   ---------------------------------------------------------------------
+   斗鱼在直播间页签切到后台时会弹「检测到视频解码掉帧，可切换更流畅的编码
+   或清晰度」，长时间后台还会自动降清晰度 / 关高帧率。三层防护：
+   1) DOM 层：观察 + 定期兜底扫描，隐藏掉帧提示条，并拦掉「关闭高帧率」点击；
+   2) 源层：向页面世界注入画质档位锁定，拦截被改写的画质偏好与取流 rate；
+   3) UI 层：发现控制条画质低于已记录最高档时，自动展开画质菜单选最高档。
+   ===================================================================== */
+const EX_AD_CONFIG_KEY = "ExSave_AntiDowngrade";
+const EX_AD_TOP_KEY = "ExSave_AntiDowngradeTop";
+const EX_AD_TOAST_RE = /检测到视频解码掉帧|视频解码掉帧|可切换更流畅的编码或清晰度|关闭高帧率|切换更流畅的编码/;
+const EX_AD_QUALITY_RE = /原画|4K|2K|蓝光\s*8M|蓝光\s*4M|蓝光|超清|高清|流畅|1080P|720P|540P|480P|360P/;
+const EX_AD_TOAST_SELECTOR = "[class*='toast'],[class*='Toast'],[class*='notice'],[class*='Notice'],[class*='tip-'],[class*='pop'],[class*='Pop'],[class*='msg'],[class*='Msg'],[class*='dialog'],[class*='Dialog']";
+
+let exAdObserver = null;
+let exAdSweepTimer = 0;
+let exAdLastRestore = 0;
+let exAdPeakScore = 0;
+let exAdHookRegistered = false;
+
+function ExAntiDowngrade_enabled() {
+    try {
+        const raw = localStorage.getItem(EX_AD_CONFIG_KEY);
+        return !!(raw && JSON.parse(raw).isEnableAntiDowngrade);
+    } catch (e) {
+        return false;
+    }
+}
+
+function ExAntiDowngrade_setEnabled(enabled) {
+    try {
+        localStorage.setItem(EX_AD_CONFIG_KEY, JSON.stringify({
+            isEnableAntiDowngrade: !!enabled
+        }));
+    } catch (e) {}
+    const box = document.getElementById("extool__antiDowngrade");
+    if (box) box.checked = !!enabled;
+    if (enabled) ExAntiDowngrade_start(); else ExAntiDowngrade_stop();
+}
+
+function ExAntiDowngrade_roomKey() {
+    const m = String(location.pathname).match(/^\/(?:beta\/)?(\d+)/);
+    return m ? m[1] : "";
+}
+
+function ExAntiDowngrade_qScore(text) {
+    const t = String(text || "");
+    if (/4K|2K|原画|蓝光\s*8M/.test(t)) return 100;
+    if (/蓝光\s*4M|蓝光|1080P60/.test(t)) return 85;
+    if (/超清|1080P/.test(t)) return 65;
+    if (/高清|720P/.test(t)) return 45;
+    if (/流畅|480P|360P|540P/.test(t)) return 20;
+    return -1;
+}
+
+function ExAntiDowngrade_readPeakScore() {
+    const room = ExAntiDowngrade_roomKey();
+    if (!room) return 0;
+    try {
+        const all = JSON.parse(localStorage.getItem(EX_AD_TOP_KEY) || "{}");
+        const n = Number(all["score_" + room]);
+        return isFinite(n) && n > 0 ? n : 0;
+    } catch (e) {
+        return 0;
+    }
+}
+
+function ExAntiDowngrade_writePeakScore(score) {
+    const room = ExAntiDowngrade_roomKey();
+    if (!room || !score) return;
+    try {
+        const all = JSON.parse(localStorage.getItem(EX_AD_TOP_KEY) || "{}");
+        if (Number(all["score_" + room]) >= score) return;
+        all["score_" + room] = score;
+        localStorage.setItem(EX_AD_TOP_KEY, JSON.stringify(all));
+    } catch (e) {}
+}
+
+function ExAntiDowngrade_recordTopRate(url, text) {
+    if (!ExAntiDowngrade_enabled()) return;
+    if (!/getH5Play|multirates|\/betard\//.test(String(url || ""))) return;
+    try {
+        const data = JSON.parse(text);
+        const payload = data && (data.data || data.room || data);
+        const list = payload && payload.multirates;
+        if (!Array.isArray(list) || !list.length) return;
+        const top = Number(list[0].rate);
+        const room = ExAntiDowngrade_roomKey();
+        if (!isFinite(top) || !room) return;
+        const all = JSON.parse(localStorage.getItem(EX_AD_TOP_KEY) || "{}");
+        if (Number(all["rate_" + room]) === top) return;
+        all["rate_" + room] = top;
+        all["at_" + room] = Date.now();
+        localStorage.setItem(EX_AD_TOP_KEY, JSON.stringify(all));
+    } catch (e) {}
+}
+
+function ExAntiDowngrade_isPluginNode(el) {
+    return !!(el && el.closest && el.closest(".extool,.ex-panel,.ex-panel__wrap,.ex-dock,.noticejs,.miuix-modal,[data-ex-ico]"));
+}
+
+function ExAntiDowngrade_suppressNode(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (ExAntiDowngrade_isPluginNode(node)) return;
+    if (node.getAttribute && node.getAttribute("data-ex-ad-hidden")) return;
+    let cur = node;
+    const player = document.querySelector("#js-player, .layout-Player");
+    // 往上找到整条提示（包含「关闭高帧率」按钮与 ×），但绝不吞掉播放器或页面容器
+    for (let i = 0; i < 6 && cur && cur.parentElement; i++) {
+        const p = cur.parentElement;
+        if (p === document.body || p === document.documentElement || p === player) break;
+        if (!p.textContent || p.textContent.length > 300 || !EX_AD_TOAST_RE.test(p.textContent)) break;
+        const rect = p.getBoundingClientRect ? p.getBoundingClientRect() : null;
+        cur = p;
+        if (rect && rect.width >= 180 && rect.height <= 140 && /关闭高帧率|×/.test(p.textContent)) break;
+    }
+    const txt = (cur.innerText || cur.textContent || "").trim();
+    if (!txt || txt.length > 300 || !EX_AD_TOAST_RE.test(txt)) return;
+    cur.setAttribute("data-ex-ad-hidden", "1");
+    cur.style.setProperty("display", "none", "important");
+    cur.style.setProperty("visibility", "hidden", "important");
+    cur.style.setProperty("pointer-events", "none", "important");
+}
+
+function ExAntiDowngrade_onMutations(mutations) {
+    for (let i = 0; i < mutations.length; i++) {
+        const added = mutations[i].addedNodes;
+        for (let j = 0; j < added.length; j++) {
+            const n = added[j];
+            if (!n || n.nodeType !== 1 || ExAntiDowngrade_isPluginNode(n)) continue;
+            const txt = (n.innerText || n.textContent || "").trim();
+            if (txt && txt.length <= 300 && EX_AD_TOAST_RE.test(txt)) {
+                ExAntiDowngrade_suppressNode(n);
+            } else if (n.querySelectorAll) {
+                const hits = n.querySelectorAll(EX_AD_TOAST_SELECTOR);
+                for (let k = 0; k < hits.length; k++) {
+                    if (ExAntiDowngrade_isPluginNode(hits[k])) continue;
+                    const t = (hits[k].innerText || hits[k].textContent || "").trim();
+                    if (t && t.length <= 300 && EX_AD_TOAST_RE.test(t)) ExAntiDowngrade_suppressNode(hits[k]);
+                }
+            }
+        }
+    }
+}
+
+function ExAntiDowngrade_sweepToasts(scope) {
+    const root = scope && scope.nodeType === 1 ? scope : document.body;
+    if (!root) return;
+    const nodes = root.querySelectorAll(EX_AD_TOAST_SELECTOR + ",div[style*='position']");
+    for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (!el || el.getAttribute("data-ex-ad-hidden") || ExAntiDowngrade_isPluginNode(el)) continue;
+        if (el.closest && el.closest("[data-ex-ad-hidden='1']")) continue;
+        const txt = (el.innerText || el.textContent || "").trim();
+        if (!txt || txt.length > 300 || !EX_AD_TOAST_RE.test(txt)) continue;
+        ExAntiDowngrade_suppressNode(el);
+    }
+}
+
+function ExAntiDowngrade_visible(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if (!rect || rect.width <= 0 || rect.height <= 0) return false;
+    const st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+    return !st || (st.display !== "none" && st.visibility !== "hidden" && st.opacity !== "0");
+}
+
+function ExAntiDowngrade_qualityMenus() {
+    const out = [];
+    const all = document.querySelectorAll("[class*='tip-'],[class*='tipItem-']");
+    for (let i = 0; i < all.length; i++) {
+        const el = all[i];
+        if (!el.querySelectorAll) continue;
+        const lis = el.querySelectorAll("ul > li");
+        if (lis.length < 2) continue;
+        let hit = 0;
+        for (let j = 0; j < lis.length; j++) if (EX_AD_QUALITY_RE.test(lis[j].textContent || "")) hit++;
+        if (hit >= Math.min(2, lis.length)) out.push({
+            box: el,
+            items: lis
+        });
+    }
+    return out;
+}
+
+function ExAntiDowngrade_findQualityButton() {
+    const area = document.querySelector(".layout-Player-control, .layout-Player, #js-player") || document.body;
+    if (!area || !area.querySelectorAll) return null;
+    let best = null, bestScore = -1;
+    const all = area.querySelectorAll("div,span,button,a");
+    for (let i = 0; i < all.length; i++) {
+        const el = all[i];
+        const txt = (el.textContent || "").trim();
+        if (!txt || txt.length > 22 || !EX_AD_QUALITY_RE.test(txt)) continue;
+        if (el.querySelector("ul > li")) continue;
+        if (ExAntiDowngrade_isPluginNode(el)) continue;
+        if (el.closest && el.closest("[class*='tip-'],[class*='tipItem-'],[data-ex-ad-hidden='1']")) continue;
+        if (!ExAntiDowngrade_visible(el)) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 30 || rect.width > 200 || rect.height < 12 || rect.height > 55) continue;
+        const s = ExAntiDowngrade_qScore(txt);
+        if (s < 0) continue;
+        if (s > bestScore || (s === bestScore && best && txt.length < (best.textContent || "").trim().length)) {
+            best = el;
+            bestScore = s;
+        }
+    }
+    return best;
+}
+
+function ExAntiDowngrade_clickTopItem(menus) {
+    for (let i = 0; i < menus.length; i++) {
+        const items = menus[i].items;
+        let pick = null, best = -1;
+        for (let j = 0; j < items.length; j++) {
+            const s = ExAntiDowngrade_qScore(items[j].textContent);
+            if (s > best) {
+                best = s;
+                pick = items[j];
+            }
+        }
+        if (!pick) pick = items[items.length - 1];
+        if (pick && !/selected|active|checked/i.test(String(pick.className || ""))) {
+            exAdLastRestore = Date.now();
+            try {
+                pick.click();
+            } catch (e) {}
+        }
+        break;
+    }
+}
+
+function ExAntiDowngrade_restoreHighest(force) {
+    if (!ExAntiDowngrade_enabled()) return;
+    if (!force && Date.now() - exAdLastRestore < 5000) return;
+    const menus = ExAntiDowngrade_qualityMenus();
+    for (let i = 0; i < menus.length; i++) {
+        let topScore = 0;
+        for (let j = 0; j < menus[i].items.length; j++) {
+            const s = ExAntiDowngrade_qScore(menus[i].items[j].textContent);
+            if (s > topScore) topScore = s;
+        }
+        if (topScore > exAdPeakScore) exAdPeakScore = topScore;
+        if (topScore > 0) ExAntiDowngrade_writePeakScore(topScore);
+    }
+    const btn = ExAntiDowngrade_findQualityButton();
+    if (!btn) return;
+    const curScore = ExAntiDowngrade_qScore(btn.textContent);
+    const target = Math.max(exAdPeakScore, ExAntiDowngrade_readPeakScore(), curScore);
+    if (target <= 0 || curScore >= target) return;
+    exAdLastRestore = Date.now();
+    let openMenu = null;
+    for (let i = 0; i < menus.length; i++) if (ExAntiDowngrade_visible(menus[i].box)) {
+        openMenu = menus[i];
+        break;
+    }
+    if (openMenu) {
+        ExAntiDowngrade_clickTopItem([ openMenu ]);
+    } else {
+        try {
+            btn.click();
+        } catch (e) {
+            return;
+        }
+        setTimeout(function() {
+            const visible = ExAntiDowngrade_qualityMenus().filter(function(m) {
+                return ExAntiDowngrade_visible(m.box);
+            });
+            ExAntiDowngrade_clickTopItem(visible);
+        }, 180);
+    }
+}
+
+function ExAntiDowngrade_blockDowngradeClick(e) {
+    if (!ExAntiDowngrade_enabled()) return;
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const el = t.closest("button,a,span,div,li");
+    if (!el || ExAntiDowngrade_isPluginNode(el)) return;
+    const txt = (el.textContent || "").trim();
+    if (txt && txt.length < 40 && /关闭高帧率|切换更流畅的编码/.test(txt)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        ExAntiDowngrade_restoreHighest(true);
+    }
+}
+
+// 页面世界：锁住画质偏好与取流 rate，防止后台自动降档写回本地存储
+function ExAntiDowngrade_pagePin() {
+    if (window.__exAdPinInstalled) return;
+    window.__exAdPinInstalled = true;
+    var KEYS = [ "rateRecordTime_h5p_room", "realRateModel2_h5p_room", "player_storage_quality_h5p_room", "player_storage_rate_h5p_room", "realRateModel2", "player_storage_quality" ];
+    function enabled() {
+        try {
+            return !!(JSON.parse(localStorage.getItem("ExSave_AntiDowngrade") || "{}").isEnableAntiDowngrade);
+        } catch (e) {
+            return false;
+        }
+    }
+    function room() {
+        var m = String(location.pathname).match(/^\/(?:beta\/)?(\d+)/);
+        return m ? m[1] : "";
+    }
+    function topRate() {
+        var r = room();
+        if (!r) return null;
+        try {
+            var ours = JSON.parse(localStorage.getItem("ExSave_AntiDowngradeTop") || "{}");
+            if (ours["rate_" + r] !== undefined && isFinite(Number(ours["rate_" + r]))) return Number(ours["rate_" + r]);
+            var base = JSON.parse(localStorage.getItem("ExSave_QualityBaseline") || "{}")[r];
+            if (base && base.rate !== undefined && isFinite(Number(base.rate))) return Number(base.rate);
+        } catch (e) {}
+        return null;
+    }
+    function pack(v) {
+        var now = Date.now();
+        return JSON.stringify({
+            c: now,
+            e: now + 864e5 * 365,
+            v: JSON.stringify(v),
+            r: 1
+        });
+    }
+    function rewrite(body, rate) {
+        if (typeof body !== "string" || !body) return body;
+        return body.indexOf("rate=") >= 0 ? body.replace(/(^|&)rate=[^&]*/, "$1rate=" + rate) : body + "&rate=" + rate;
+    }
+    var origSet = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(k, v) {
+        try {
+            if (enabled() && KEYS.indexOf(k) >= 0) {
+                var top = topRate();
+                if (top !== null) {
+                    var parsed = JSON.parse(String(v));
+                    if (parsed && typeof parsed.v === "number" && parsed.v !== top) v = pack(top);
+                }
+            }
+        } catch (e) {}
+        return origSet.call(this, k, v);
+    };
+    var origFetch = window.fetch;
+    if (origFetch) window.fetch = async function(input, init) {
+        try {
+            if (enabled()) {
+                var url = typeof input === "string" ? input : (input && input.url) || "";
+                var top = topRate();
+                if (top !== null && (url.indexOf("getH5Play") >= 0 || url.indexOf("/super/stream/") >= 0)) {
+                    if (init && typeof init.body === "string") {
+                        init = Object.assign({}, init);
+                        init.body = rewrite(init.body, top);
+                    } else if (typeof Request !== "undefined" && input instanceof Request) {
+                        var txt = await input.clone().text();
+                        var next = rewrite(txt, top);
+                        if (next !== txt) input = new Request(input, {
+                            body: next
+                        });
+                    }
+                }
+            }
+        } catch (e) {}
+        return origFetch.call(this, input, init);
+    };
+    var origOpen = XMLHttpRequest.prototype.open;
+    var origSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function(m, u) {
+        this.__exAdUrl = u;
+        return origOpen.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.send = function(body) {
+        try {
+            var url = String(this.__exAdUrl || "");
+            var top = topRate();
+            if (enabled() && top !== null && typeof body === "string" && (url.indexOf("getH5Play") >= 0 || url.indexOf("/super/stream/") >= 0)) body = rewrite(body, top);
+        } catch (e) {}
+        return origSend.call(this, body);
+    };
+    setInterval(function() {
+        try {
+            if (!enabled()) return;
+            var top = topRate();
+            if (top === null) return;
+            var packed = pack(top);
+            for (var i = 0; i < KEYS.length; i++) {
+                var cur = localStorage.getItem(KEYS[i]);
+                if (!cur) continue;
+                var parsed = null;
+                try {
+                    parsed = JSON.parse(cur);
+                } catch (e) {}
+                if (parsed && parsed.v === "v") continue; // 保留「未登录优化」标记
+                if (cur !== packed) origSet.call(localStorage, KEYS[i], packed);
+            }
+        } catch (e) {}
+    }, 2500);
+}
+
+function ExAntiDowngrade_injectPagePin() {
+    try {
+        const host = document.head || document.documentElement;
+        if (!host) return;
+        const s = document.createElement("script");
+        s.textContent = "(" + ExAntiDowngrade_pagePin.toString() + ")();\n//# sourceURL=DouyuEx.AntiDowngradePin.js";
+        host.appendChild(s);
+        s.remove();
+    } catch (e) {}
+}
+
+function ExAntiDowngrade_start() {
+    if (!document.body) return;
+    if (!exAdObserver && "function" === typeof MutationObserver) {
+        exAdObserver = new MutationObserver(ExAntiDowngrade_onMutations);
+        exAdObserver.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+    if (!exAdSweepTimer) exAdSweepTimer = setInterval(function() {
+        if (!ExAntiDowngrade_enabled()) return;
+        ExAntiDowngrade_sweepToasts(document.body);
+        ExAntiDowngrade_restoreHighest(false);
+    }, 1200);
+    if (!exAdHookRegistered) {
+        exAdHookRegistered = true;
+        if ("function" === typeof responseHook) responseHook(ExAntiDowngrade_recordTopRate);
+    }
+    ExAntiDowngrade_injectPagePin();
+    ExAntiDowngrade_sweepToasts(document.body);
+}
+
+function ExAntiDowngrade_stop() {
+    if (exAdObserver) {
+        exAdObserver.disconnect();
+        exAdObserver = null;
+    }
+    if (exAdSweepTimer) {
+        clearInterval(exAdSweepTimer);
+        exAdSweepTimer = 0;
+    }
+    const hidden = document.querySelectorAll("[data-ex-ad-hidden='1']");
+    for (let i = 0; i < hidden.length; i++) {
+        hidden[i].removeAttribute("data-ex-ad-hidden");
+        hidden[i].style.removeProperty("display");
+        hidden[i].style.removeProperty("visibility");
+        hidden[i].style.removeProperty("pointer-events");
+    }
+}
+
+function initPkg_ExpandTool_AntiDowngrade() {
+    const box = document.getElementById("extool__antiDowngrade");
+    if (!box) return;
+    box.addEventListener("click", function() {
+        ExAntiDowngrade_setEnabled(box.checked);
+        if (box.checked) showMessage("已屏蔽掉帧提示，并自动回升最高画质", "success");
+    });
+    let on = false;
+    try {
+        const raw = localStorage.getItem(EX_AD_CONFIG_KEY);
+        if (raw) on = !!JSON.parse(raw).isEnableAntiDowngrade;
+    } catch (e) {}
+    box.checked = on;
+    document.addEventListener("click", ExAntiDowngrade_blockDowngradeClick, true);
+    if (on) ExAntiDowngrade_start();
+}
 
 var COMMON_BACKPACK_PROPS = {
     "弱鸡": "https://gfs-op.douyucdn.cn/dygift/2018/11/27/d71e48b4ac91993b4aea75c0c0dd0f45.gif",
@@ -13773,7 +14294,7 @@ function LiveTool_tryInit(name, fn) {
     }
 }
 
-const LiveTool_DRAWER_PAIRS = [ [ "enter", "enter__panel" ], [ "mute", "mute__panel" ], [ "gift", "gift__panel" ], [ "reply", "reply__panel" ], [ "vote", "vote__panel" ] ];
+const LiveTool_DRAWER_PAIRS = [ [ "enter", "enter__panel" ], [ "mute", "mute__panel" ], [ "gift", "gift__panel" ], [ "reply", "reply__panel" ], [ "vote", "vote__panel" ], [ "report", "report__panel" ] ];
 
 function LiveTool_hideDrawerPanelsExcept(exceptPanelClass) {
     for (let i = 0; i < LiveTool_DRAWER_PAIRS.length; i++) {
@@ -13810,7 +14331,7 @@ function initPkg_LiveTool_Dom() {
 }
 
 function initPkg_LiveTool_Module() {
-    let modules = [ [ "Vote", initPkg_LiveTool_Vote ], [ "Enter", initPkg_LiveTool_Enter ], [ "Mute", initPkg_LiveTool_Mute ], [ "Gift", initPkg_LiveTool_Gift ], [ "Reply", initPkg_LiveTool_Reply ], [ "Treasure", initPkg_LiveTool_Treasure ], [ "BarrageSpeed", initPkg_LiveTool_BarrageSpeed ], [ "RankList", initPkg_LiveTool_RankList ], [ "BarrageSendCheck", initPkg_LiveTool_BarrageSendCheck ] ];
+    let modules = [ [ "Vote", initPkg_LiveTool_Vote ], [ "Enter", initPkg_LiveTool_Enter ], [ "Mute", initPkg_LiveTool_Mute ], [ "Gift", initPkg_LiveTool_Gift ], [ "Reply", initPkg_LiveTool_Reply ], [ "Treasure", initPkg_LiveTool_Treasure ], [ "BarrageSpeed", initPkg_LiveTool_BarrageSpeed ], [ "RankList", initPkg_LiveTool_RankList ], [ "BarrageSendCheck", initPkg_LiveTool_BarrageSendCheck ], [ "Report", initPkg_LiveTool_Report ] ];
     for (let i = 0; i < modules.length; i++) LiveTool_tryInit(modules[i][0], modules[i][1]);
     LiveTool_sortCells(), setTimeout(function() {
         var body = document.querySelector(".livetool .miuix-modal__body");
@@ -13864,7 +14385,7 @@ function initPkg_LiveTool_HandleFunc() {
 }
 
 function LiveTool_barrageHandlers() {
-    return [ [ "开播提醒", initPkg_LiveTool_LiveNotice_Handle ], [ "关键词禁言", initPkg_LiveTool_Mute_Handle ], [ "关键词回复", initPkg_LiveTool_Reply_Handle ], [ "自动谢礼物", initPkg_LiveTool_Gift_Handle ], [ "自动抢宝箱", initPkg_LiveTool_Treasure_Handle ], [ "自动欢迎", initPkg_LiveTool_Enter_Handle ], [ "投票", initPkg_LiveTool_Vote_Handle ], [ "弹幕时速", initPkg_LiveTool_BarrageSpeed_Handle ], [ "排行榜", initPkg_LiveTool_RankList_Handle ], [ "弹幕回执", initPkg_LiveTool_BarrageSendCheck_Handle ] ];
+    return [ [ "开播提醒", initPkg_LiveTool_LiveNotice_Handle ], [ "关键词禁言", initPkg_LiveTool_Mute_Handle ], [ "关键词回复", initPkg_LiveTool_Reply_Handle ], [ "自动谢礼物", initPkg_LiveTool_Gift_Handle ], [ "自动抢宝箱", initPkg_LiveTool_Treasure_Handle ], [ "自动欢迎", initPkg_LiveTool_Enter_Handle ], [ "投票", initPkg_LiveTool_Vote_Handle ], [ "弹幕时速", initPkg_LiveTool_BarrageSpeed_Handle ], [ "排行榜", initPkg_LiveTool_RankList_Handle ], [ "弹幕回执", initPkg_LiveTool_BarrageSendCheck_Handle ], [ "自动举报", initPkg_LiveTool_Report_Handle ] ];
 }
 
 function LiveTool_reportHandlerError(name, err) {
@@ -13946,7 +14467,7 @@ function selectOptionByValue(selectId, checkValue) {
 function LiveTool_cellHead(cell) {
     cell = cell.querySelector(".ui-cell__title");
     var txt = cell ? String(cell.textContent).replace(/\s+/g, "") : "";
-    var keys = [ "关键词回复", "关键词禁言", "进场欢迎", "自动谢礼物", "弹幕投票" ];
+    var keys = [ "关键词回复", "关键词禁言", "进场欢迎", "自动谢礼物", "弹幕投票", "自动举报" ];
     for (var i = 0; i < keys.length; i++) if (0 === txt.indexOf(keys[i])) return keys[i];
     return txt.slice(0, 8);
 }
@@ -13959,7 +14480,8 @@ function LiveTool_sortCells() {
         "关键词禁言": 2,
         "进场欢迎": 3,
         "自动谢礼物": 4,
-        "弹幕投票": 5
+        "弹幕投票": 5,
+        "自动举报": 6
     };
     var cells = Array.prototype.slice.call(body.querySelectorAll(":scope > .ui-cell"));
     if (cells.length < 2) return;
@@ -14468,6 +14990,435 @@ function initPkg_LiveTool_Reply_Handle(text) {
             break;
         }
     }
+}
+
+const LiveTool_Report_TYPES = [ [ "1", "垃圾广告营销" ], [ "2", "侮辱谩骂" ], [ "4", "违法反动" ], [ "8", "淫秽色情" ], [ "16", "嘲讽/不友善" ], [ "128", "网络暴力" ] ];
+
+const LIVE_TOOL_REPORT_INTERVAL_DEFAULT = 1e3;
+
+const LIVE_TOOL_REPORT_INTERVAL_MAX = 1e4;
+
+let LIVE_TOOL_REPORT_MIN_INTERVAL = LIVE_TOOL_REPORT_INTERVAL_DEFAULT;
+
+const LIVE_TOOL_REPORT_QUEUE_MAX = 50;
+
+let isReportOn = false;
+
+let reportWordList = {};
+
+let reportDoneCids = {};
+
+let reportQueue = [];
+
+let reportTimer = 0;
+
+let reportLastSentAt = 0;
+
+let reportRuleCache = {
+    input: null,
+    list: []
+};
+
+const LIVE_TOOL_REPORT_RESULT_SELECTOR = ".UserCardReportResult";
+
+let reportResultObserver = null;
+
+function LiveTool_Report_watchResult() {
+    if (reportResultObserver || "function" !== typeof MutationObserver) return;
+    reportResultObserver = new MutationObserver(function(mutations) {
+        for (let i = 0; i < mutations.length; i++) {
+            let added = mutations[i].addedNodes;
+            for (let j = 0; j < added.length; j++) if (LiveTool_Report_suppressResult(added[j])) return;
+        }
+    }), reportResultObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
+function LiveTool_Report_suppressResult(node) {
+    if (!node || 1 != node.nodeType) return false;
+    let hit = null;
+    if (node.matches && node.matches(LIVE_TOOL_REPORT_RESULT_SELECTOR)) hit = node; else if (node.querySelector) hit = node.querySelector(LIVE_TOOL_REPORT_RESULT_SELECTOR);
+    if (!hit) return false;
+    let wrap = hit.closest ? hit.closest(".dy-Modal-wrap") : null;
+    let portal = wrap && wrap.parentNode ? wrap.parentNode : null;
+    let target = portal && 1 == portal.nodeType ? portal : wrap || hit;
+    if (target.getAttribute && target.getAttribute("data-douyuex-suppressed")) return false;
+    if (target.setAttribute) target.setAttribute("data-douyuex-suppressed", "1");
+    if (target.style) target.style.setProperty("display", "none", "important");
+    let msgEl = hit.querySelector(LIVE_TOOL_REPORT_RESULT_SELECTOR + "-msg");
+    let text = msgEl && msgEl.textContent ? msgEl.textContent.trim() : "举报成功";
+    if ("function" === typeof showMessage) showMessage("【自动举报】" + text, "success"); else ExGuard_warn("自动举报", "showMessage 不可用，本次成功提示被吞：" + text);
+    return true;
+}
+
+function initPkg_LiveTool_Report() {
+    LiveTool_Report_insertDom(), LiveTool_Report_insertFunc(), initPkg_Report_Set(), 
+    LiveTool_Report_watchResult();
+}
+
+function LiveTool_Report_insertDom() {
+    let cellTitle = ExUI.stack({
+        html: `
+            <span id='report__title'>自动举报</span>
+            <span class='ui-cell__desc'>命中关键词的弹幕自动举报</span>
+        `,
+        cls: "ui-cell__title"
+    });
+    let cellOption = ExUI.stack({
+        html: ExUI.stack({
+            html: `
+                <input type="checkbox" class="sign-checkbox" id="report__switch" tabindex="0">
+            `,
+            cls: "ui-cell__switch"
+        }),
+        cls: "ui-cell__option"
+    });
+    let panel = ExUI.stack({
+        html: `
+            <select id='report__select'>
+            </select>
+            <div class="report__option">
+                <label>词：<input id="report__word" type="text" placeholder="re(正则)=期望匹配" title="普通词：弹幕包含即命中；re(正则)=期望匹配：用正则匹配弹幕，且首个匹配必须与「期望匹配」完全相等才算命中"/></label>
+                <label class="report__types-label">类型：<span id="report__types" class="report__types"></span><select id="report__type" title="选一个举报理由就加一个标签，点标签可以删掉"></select></label>
+                <label>优先级：<input id="report__priority" type="text" maxlength="3" placeholder="越大越先匹配" title="数字，越大越优先；同优先级按添加先后"/></label>
+                <label>理由：<input id="report__reason" type="text" maxlength="100" placeholder="可留空，填了按「其它」一并提交"/></label>
+                <label>间隔：<input id="report__interval" type="text" maxlength="4" placeholder="秒，默认1" title="相邻两条举报的最小间隔（秒），0 = 不限速，最大 10"/></label>
+            </div>
+        `,
+        legacy: "report__panel"
+    });
+    panel = panel.replace('class="ui-stack ', 'class="'), panel = panel.replace(/<\/div>$/, "<div class='ui-cell__actions'><input type='button' id='report__add' value='添加' /><input type='button' id='report__del' value='删除' /></div></div>");
+    let typeSelect = null;
+    let cell = ExUI.node(ExUI.stack({
+        html: cellTitle + cellOption + panel,
+        cls: "ui-cell"
+    }));
+    if (cell) typeSelect = cell.querySelector("#report__type");
+    if (typeSelect) {
+        typeSelect.options.add(new Option("＋ 添加举报类型", "0"));
+        for (let i = 0; i < LiveTool_Report_TYPES.length; i++) typeSelect.options.add(new Option(LiveTool_Report_TYPES[i][1], LiveTool_Report_TYPES[i][0]));
+        typeSelect.selectedIndex = 0;
+    }
+    LiveTool_Report_setTypeChips(cell ? cell.querySelector("#report__types") : null, 1);
+    let container = document.getElementsByClassName("livetool")[0];
+    if (container) container.insertBefore(cell, container.childNodes[0]); else ExGuard_warn("自动举报", "未找到 .livetool 容器，面板未插入（该模块不启用）");
+}
+
+function LiveTool_Report_insertFunc() {
+    let switchEl = document.getElementById("report__switch");
+    let titleEl = document.getElementById("report__title");
+    let panelEl = document.getElementsByClassName("report__panel")[0];
+    let selectEl = document.getElementById("report__select");
+    if (!switchEl || !titleEl || !panelEl || !selectEl) return ExGuard_warn("自动举报", "面板控件缺失，忽略本次绑定"), 
+    void 0;
+    switchEl.addEventListener("click", function() {
+        if (isReportOn = !!switchEl.checked, !isReportOn) LiveTool_Report_clearQueue();
+        saveData_isReport();
+    });
+    let intervalEl = document.getElementById("report__interval");
+    if (intervalEl) intervalEl.addEventListener("change", function() {
+        LIVE_TOOL_REPORT_MIN_INTERVAL = LiveTool_Report_interval(intervalEl.value), 
+        intervalEl.value = String(LIVE_TOOL_REPORT_MIN_INTERVAL / 1e3), localStorage.setItem("ExSave_ReportInterval", String(LIVE_TOOL_REPORT_MIN_INTERVAL));
+    });
+    titleEl.addEventListener("click", function() {
+        if ("block" !== panelEl.style.display && "flex" !== panelEl.style.display) panelEl.style.display = "flex", 
+        LiveTool_hideDrawerPanelsExcept("report__panel"); else panelEl.style.display = "none";
+    }), selectEl.onclick = function() {
+        if (0 == this.options.length) return;
+        let word = this.options[this.selectedIndex].text;
+        let item = reportWordList[word] || {};
+        let wordEl = document.getElementById("report__word");
+        let typeEl = document.getElementById("report__type");
+        let reasonEl = document.getElementById("report__reason");
+        let priorityEl = document.getElementById("report__priority");
+        if (!wordEl || !typeEl || !reasonEl || !priorityEl) return;
+        wordEl.value = word, LiveTool_Report_setTypeChips(document.getElementById("report__types"), item.type), 
+        priorityEl.value = String(LiveTool_Report_number(item.priority)), reasonEl.value = String(item.reason || "");
+    };
+    let typesEl = document.getElementById("report__types");
+    if (typesEl) typesEl.addEventListener("click", function(event) {
+        let chip = event.target;
+        while (chip && chip != typesEl && "function" === typeof chip.getAttribute) {
+            if (chip.getAttribute("data-bit")) return chip.parentNode.removeChild(chip), 
+            void 0;
+            chip = chip.parentNode;
+        }
+    });
+    let typeEl = document.getElementById("report__type");
+    if (typeEl) typeEl.addEventListener("change", function() {
+        let index = typeEl.selectedIndex;
+        let one = index >= 0 ? Number(typeEl.options[index].value) : 0;
+        if (one > 0) LiveTool_Report_addTypeChip(document.getElementById("report__types"), one);
+        typeEl.selectedIndex = 0;
+    });
+    let addEl = document.getElementById("report__add");
+    if (addEl) addEl.addEventListener("click", function() {
+        let wordEl = document.getElementById("report__word");
+        let typeEl = document.getElementById("report__type");
+        let reasonEl = document.getElementById("report__reason");
+        let priorityEl = document.getElementById("report__priority");
+        if (!wordEl || !typeEl || !reasonEl || !priorityEl) return;
+        let word = wordEl.value;
+        if ("" == word) return;
+        let type = String(LiveTool_Report_chipBits(document.getElementById("report__types")) || 1);
+        let reason = String(reasonEl.value || "");
+        let priority = LiveTool_Report_number(priorityEl.value);
+        if (reportWordList.hasOwnProperty(word)) showMessage("【自动举报】规则「" + word + "」已存在，已更新", "info");
+        reportWordList[word] = {
+            type: type,
+            reason: reason,
+            priority: priority
+        };
+        let select = document.getElementById("report__select");
+        if (select && !LiveTool_Report_hasOption(select, word)) select.options.add(new Option(word, ""));
+        saveData_Report();
+    });
+    let delEl = document.getElementById("report__del");
+    if (delEl) delEl.addEventListener("click", function() {
+        let select = document.getElementById("report__select");
+        if (!select || 0 == select.options.length) return;
+        let word = select.options[select.selectedIndex].text;
+        delete reportWordList[word], select.options.remove(select.selectedIndex), 
+        saveData_Report();
+    });
+}
+
+function LiveTool_Report_hasOption(select, word) {
+    for (let i = 0; i < select.options.length; i++) if (select.options[i].text === word) return true;
+    return false;
+}
+
+function saveData_Report() {
+    localStorage.setItem("ExSave_Report", JSON.stringify(reportWordList));
+}
+
+function saveData_isReport() {
+    let roomIds = [];
+    let raw = localStorage.getItem("ExSave_isReport");
+    if (null != raw) {
+        let parsed = JSON.parse(raw) || {};
+        if ("rooms" in parsed == true) roomIds = parsed.rooms || [];
+    }
+    let index = roomIds.indexOf(rid);
+    if (true == isReportOn) {
+        if (-1 == index) roomIds.push(rid);
+    } else if (-1 != index) roomIds.splice(index, 1);
+    localStorage.setItem("ExSave_isReport", JSON.stringify({
+        rooms: roomIds
+    }));
+}
+
+function initPkg_Report_Set() {
+    let rawInterval = localStorage.getItem("ExSave_ReportInterval");
+    let storedMs = null == rawInterval ? LIVE_TOOL_REPORT_INTERVAL_DEFAULT : Number(rawInterval);
+    if (isNaN(storedMs) || storedMs < 0) storedMs = LIVE_TOOL_REPORT_INTERVAL_DEFAULT;
+    if (storedMs > LIVE_TOOL_REPORT_INTERVAL_MAX) storedMs = LIVE_TOOL_REPORT_INTERVAL_MAX;
+    LIVE_TOOL_REPORT_MIN_INTERVAL = storedMs;
+    let intervalEl = document.getElementById("report__interval");
+    if (intervalEl) intervalEl.value = String(LIVE_TOOL_REPORT_MIN_INTERVAL / 1e3);
+    let raw = localStorage.getItem("ExSave_Report");
+    if (null != raw) {
+        let parsed = JSON.parse(raw);
+        if (parsed && "object" === typeof parsed) {
+            reportWordList = parsed;
+            let select = document.getElementById("report__select");
+            if (select) for (var key in parsed) if (parsed.hasOwnProperty(key)) select.options.add(new Option(key, ""));
+        }
+    }
+    raw = localStorage.getItem("ExSave_isReport");
+    let roomIds = [];
+    if (null != raw) {
+        let parsed = JSON.parse(raw) || {};
+        if ("rooms" in parsed == true) roomIds = parsed.rooms || [];
+    }
+    isReportOn = -1 != roomIds.indexOf(rid);
+    let switchEl = document.getElementById("report__switch");
+    if (switchEl) switchEl.checked = isReportOn;
+}
+
+function LiveTool_Report_gs() {
+    let pageWin = "function" === typeof exPageWindow ? exPageWindow() : null;
+    let proxy = pageWin && pageWin.socketProxy;
+    let gs = proxy && proxy.socket && proxy.socket.GS;
+    return gs && "function" === typeof gs.send ? gs : null;
+}
+
+function LiveTool_Report_typeBits(value) {
+    let bits = 0;
+    let parts = String(null == value ? "" : value).split(",");
+    for (let i = 0; i < parts.length; i++) {
+        let one = Number(parts[i].trim());
+        if (!isNaN(one) && one > 0) bits |= one;
+    }
+    if (0 != (32 & bits)) bits = ~32 & bits | 128;
+    return bits || 1;
+}
+
+function LiveTool_Report_typeChips(bits) {
+    let list = [];
+    for (let i = 0; i < LiveTool_Report_TYPES.length; i++) {
+        let one = Number(LiveTool_Report_TYPES[i][0]);
+        if (0 != (one & bits)) list.push(one);
+    }
+    return list;
+}
+
+function LiveTool_Report_setTypeChips(holder, value) {
+    if (!holder) return;
+    let bits = LiveTool_Report_typeBits(value);
+    holder.innerHTML = "";
+    let list = LiveTool_Report_typeChips(bits);
+    for (let i = 0; i < list.length; i++) LiveTool_Report_addTypeChip(holder, list[i]);
+    if (0 == list.length) holder.setAttribute("data-bits", String(bits)), holder.appendChild(document.createTextNode(String(bits)));
+}
+
+function LiveTool_Report_addTypeChip(holder, bit) {
+    if (!holder || !bit) return;
+    let one = Number(bit);
+    if (isNaN(one) || one <= 0) return;
+    let old = holder.querySelector('[data-bit="' + one + '"]');
+    if (old) return;
+    let name = "类型" + one;
+    for (let i = 0; i < LiveTool_Report_TYPES.length; i++) if (Number(LiveTool_Report_TYPES[i][0]) == one) name = LiveTool_Report_TYPES[i][1];
+    let chip = document.createElement("span");
+    chip.className = "report__type-chip", chip.setAttribute("data-bit", String(one)), 
+    chip.setAttribute("title", "点一下去掉这个举报理由"), chip.appendChild(document.createTextNode(name + " ×")), 
+    holder.appendChild(chip);
+}
+
+function LiveTool_Report_chipBits(holder) {
+    if (!holder) return 0;
+    let chips = holder.querySelectorAll("[data-bit]");
+    let bits = 0;
+    for (let i = 0; i < chips.length; i++) {
+        let one = Number(chips[i].getAttribute("data-bit"));
+        if (!isNaN(one) && one > 0) bits |= one;
+    }
+    return bits;
+}
+
+function LiveTool_Report_number(value) {
+    let num = parseInt(value, 10);
+    return isNaN(num) ? 0 : num;
+}
+
+function LiveTool_Report_interval(value) {
+    let sec = parseFloat(value);
+    if (isNaN(sec) || sec < 0) return LIVE_TOOL_REPORT_INTERVAL_DEFAULT;
+    let ms = Math.round(1e3 * sec);
+    return ms > LIVE_TOOL_REPORT_INTERVAL_MAX ? LIVE_TOOL_REPORT_INTERVAL_MAX : ms;
+}
+
+function LiveTool_Report_send(cid, typeBits, reason, packetRid) {
+    if (!cid) return ExGuard_warn("自动举报", "弹幕报文缺少 cid，本条跳过"), false;
+    let gs = LiveTool_Report_gs();
+    if (!gs) return ExGuard_warn("自动举报", "未找到页面 socketProxy.socket.GS（举报通道没就绪），本条跳过"), 
+    false;
+    let bits = Number(typeBits) || 0;
+    let text = String(reason || "");
+    try {
+        gs.send({
+            type: "chatmsgrep",
+            rept: 0,
+            subt: bits,
+            otres: text,
+            chatmsgid: String(cid),
+            rid: String(packetRid || rid || ""),
+            suid: "",
+            pid: ""
+        });
+    } catch (e) {
+        return ExGuard_warn("自动举报", "举报报文发送失败：" + (e && e.message || e)), false;
+    }
+    return reportLastSentAt = Date.now(), console.log("[DouyuEx][自动举报] 已提交：cid=" + cid + " 类型=" + bits + " 理由=" + (text || "（空）")), 
+    true;
+}
+
+function LiveTool_Report_submit(item, packetRid) {
+    let wait = reportLastSentAt + LIVE_TOOL_REPORT_MIN_INTERVAL - Date.now();
+    if (wait <= 0 && 0 == reportQueue.length) {
+        if (!LiveTool_Report_send(item.cid, item.type, item.reason, packetRid)) return false;
+        return LiveTool_Report_markDone(item.cid), true;
+    }
+    if (reportQueue.length >= LIVE_TOOL_REPORT_QUEUE_MAX) return ExGuard_warn("自动举报", "排队已满（" + LIVE_TOOL_REPORT_QUEUE_MAX + " 条），cid=" + item.cid + " 本条丢弃"), 
+    false;
+    if (LiveTool_Report_markDone(item.cid), reportQueue.push({
+        cid: item.cid,
+        type: item.type,
+        reason: item.reason,
+        packetRid: packetRid
+    }), 0 == reportTimer) {
+        let delay = wait > 0 ? wait : LIVE_TOOL_REPORT_MIN_INTERVAL;
+        reportTimer = setTimeout(LiveTool_Report_drain, delay);
+    }
+    return true;
+}
+
+function LiveTool_Report_clearQueue() {
+    if (reportQueue = [], 0 != reportTimer) clearTimeout(reportTimer), reportTimer = 0;
+}
+
+function LiveTool_Report_drain() {
+    if (reportTimer = 0, !isReportOn || 0 == reportQueue.length) return reportQueue = [], 
+    void 0;
+    let next = reportQueue.shift();
+    if (!LiveTool_Report_send(next.cid, next.type, next.reason, next.packetRid)) return reportQueue = [], 
+    void 0;
+    if (reportQueue.length > 0) {
+        let wait = reportLastSentAt + LIVE_TOOL_REPORT_MIN_INTERVAL - Date.now();
+        reportTimer = setTimeout(LiveTool_Report_drain, wait > 0 ? wait : LIVE_TOOL_REPORT_MIN_INTERVAL);
+    }
+}
+
+function LiveTool_Report_markDone(cid) {
+    let keys = Object.keys(reportDoneCids);
+    if (keys.length >= 500) reportDoneCids = {};
+    reportDoneCids[cid] = 1;
+}
+
+async function initPkg_LiveTool_Report_Handle(text) {
+    if (false == isReportOn) return;
+    if ("chatmsg" != getType(text)) return;
+    let uid = getStrMiddle(text, "uid@=", "/");
+    if (uid == my_uid) return;
+    let cid = getStrMiddle(text, "cid@=", "/");
+    if (!cid || reportDoneCids.hasOwnProperty(cid)) return;
+    let txt = getStrMiddle(text, "txt@=", "/");
+    if (false === txt) return;
+    let packetRid = getStrMiddle(text, "rid@=", "/");
+    let rules = LiveTool_Report_sortedRules();
+    for (let i = 0; i < rules.length; i++) {
+        if (true != LiveTool_keywordRuleHit(rules[i].key, txt)) continue;
+        LiveTool_Report_submit({
+            cid: cid,
+            type: rules[i].type,
+            reason: rules[i].reason
+        }, packetRid);
+        break;
+    }
+}
+
+function LiveTool_Report_sortedRules() {
+    let stamp = JSON.stringify(reportWordList);
+    if (reportRuleCache.input === stamp) return reportRuleCache.list;
+    let list = [];
+    for (var key in reportWordList) {
+        if ("" == key || !reportWordList.hasOwnProperty(key)) continue;
+        let item = reportWordList[key] || {};
+        list.push({
+            key: key,
+            type: item.type,
+            reason: item.reason,
+            priority: LiveTool_Report_number(item.priority),
+            order: list.length
+        });
+    }
+    return list.sort(function(a, b) {
+        if (a.priority != b.priority) return b.priority - a.priority;
+        return a.order - b.order;
+    }), reportRuleCache.input = stamp, reportRuleCache.list = list, list;
 }
 
 var treasureNum = 0;
